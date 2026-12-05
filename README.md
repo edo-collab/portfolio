@@ -1,11 +1,17 @@
 # Edoardo Amadio — Economics Portfolio
 
-Projects in applied economics and public policy, written in Python and Matlab. I study at LUISS Guido Carli in Rome.
+Projects in applied economics and public policy, written in Python, Matlab and R. I study at LUISS Guido Carli in Rome.
 
 Each project has its own folder and its own README with the data, the method, how to run the code and the main
 results.
 
 ## Projects
+
+### [How Often Does the Earth Shake? Bayesian Model for Large Earthquakes and Catastrophe Bonds](earthquake_cat_bonds/)
+Bayesian Poisson–Gamma model for the yearly number of magnitude 7+ earthquakes worldwide (USGS, 1990–2025), with
+closed-form posterior, importance sampling and a Gibbs sampler, applied to the trigger probability of a stylised
+catastrophe bond. MSc Machine Learning, LUISS (group project).
+*Tools: R (ggplot2).*
 
 ### [Fed Reaction to Stock Markets: a Replication of Rigobon & Sack (2003)](rigobon_sack_replication/)
 Replication in Matlab of how the Federal Reserve reacts to stock market movements, identified through
