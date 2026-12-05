@@ -1,0 +1,3 @@
+spec,window_type,window_obs,k_sd,threshold_var_rate,threshold_var_stock,n_unclassified
+S0,trailing,30,1,0.007263075289,3.414149727,29
+S1,trailing,30,1,0.00713775857,3.398934952,29

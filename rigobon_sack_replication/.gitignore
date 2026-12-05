@@ -1,0 +1,7 @@
+# MATLAB / OS files
+*.asv
+*~
+.DS_Store
+Thumbs.db
+# Bloomberg data is licensed: do not commit
+data/bloomberg/*.xlsx

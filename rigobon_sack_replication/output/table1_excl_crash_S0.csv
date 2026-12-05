@@ -1,0 +1,2 @@
+variable,coef,impact_1sd_bp,t_ols,t_white,sd_regressor,n_events,paper_impact_bp,paper_t
+S&P500,-0.001852348832,-0.1761449026,-1.926139213,-1.237933907,0.9509272744,3708,-0.21,-1.9

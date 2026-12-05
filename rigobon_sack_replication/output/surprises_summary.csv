@@ -1,0 +1,8 @@
+indicator,n_releases,n_valid,first,last,sd_raw_surprise,units
+NAPM_Bloomberg,360,359,1996-11-01,2026-11-02,1.77899336,index points
+NFPAY_statistical,142,142,1985-03-08,1996-12-06,142.3649729,thousands of persons
+NFPAY_Bloomberg,359,357,1997-01-10,2026-11-06,104255.2767,persons
+CPI_Bloomberg,357,356,1997-01-14,2026-11-10,0.001038332899,decimal (0.003 = 0.3%)
+PPI_Bloomberg,360,359,1996-12-11,2026-11-13,0.002569028568,decimal (0.003 = 0.3%)
+RETL_Bloomberg,359,359,1996-11-14,2026-11-17,0.00628983305,decimal (0.003 = 0.3%)
+GDP_Bloomberg,119,118,1996-11-27,2026-10-29,0.007634749335,decimal (0.003 = 0.3%)

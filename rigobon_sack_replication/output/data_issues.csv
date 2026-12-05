@@ -1,0 +1,10 @@
+indicator,ticker,date,issue
+NAPM,NAPMPMI Index,1999-08-31,mis-dated: reference month Aug released in the same month; dropped
+NAPM,NAPMPMI Index,1997-01-02,survey or actual missing: surprise set to 0
+NFPAY,NFP TCH Index,1997-09-05,survey or actual missing: surprise set to 0
+NFPAY,NFP TCH Index,1997-12-05,survey or actual missing: surprise set to 0
+CPI,CPUPXCHG Index,1997-11-18,duplicate row dropped (reference period Oct)
+CPI,CPUPXCHG Index,2005-01-19,survey or actual missing: surprise set to 0
+PPI,PXFECHNG Index,1998-10-15,survey or actual missing: surprise set to 0
+RETL,RTSDCHNG Index,1997-01-14,mis-dated: reference month Jan released in the same month; dropped
+GDP,GDP CQOQ Index,1996-11-27,survey or actual missing: surprise set to 0

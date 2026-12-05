@@ -1,0 +1,141 @@
+Rigobon & Sack (2003) replication  -  28-Nov-2026 20:08:04
+nboot = 1000, nboot_rolling = 1000, sd_excl_covid = 1
+
+[s01] Loading and aligning data ...
+      DTB3 & S&P500: 10464 common days (1985-01-02 to 2026-11-24); 3710 in 1985:3-1999:12
+      DGS2 & S&P500: 10464 common days (1985-01-02 to 2026-11-24); 3710 in 1985:3-1999:12
+      Bloomberg calendar: 38991 rows; ALFRED payroll vintages: 7838 rows
+[s02] Building macro surprises ...
+      statistical payroll surprise: 142 releases 1985-03-08..1996-12-06 (SD 142.4 thousand);
+      AR(3) uses 49 months at the first in-sample release, 120 from 1991-02-01
+      validation 1997-2026: first-release change = Bloomberg actual in 357/358 (99.7%);
+      corr(statistical, Bloomberg payroll surprise) = 0.878 (N=357), excl. Mar-Dec 2020 = 0.487 (N=347)
+      data issue: NAPM NAPMPMI Index 1999-08-31: mis-dated: reference month Aug released in the same month; dropped
+      data issue: CPI CPUPXCHG Index 1997-11-18: duplicate row dropped (reference period Oct)
+      data issue: RETL RTSDCHNG Index 1997-01-14: mis-dated: reference month Jan released in the same month; dropped
+[s03] Reduced form and Table I (replication sample) ...
+      S0: N=3710, R2=0.0247, DW=2.002; S&P500 coef=0.00074 (impact 0.076 bp, t=0.82, White t=0.25)
+      S1: N=3710, R2=0.0466, DW=2.005; S&P500 coef=0.00119 (impact 0.122 bp, t=1.32, White t=0.41)
+[s04] Regimes and Table II ...
+      S0 regime 1: var_i=0.00230 var_s=0.7412 cov=-0.00365 n=3382 (91.9%)  [paper 0.00226 0.5238 -0.00262 90.2%]
+      S0 regime 2: var_i=0.00476 var_s=3.8269 cov=0.04910 n=63 (1.7%)  [paper 0.00374 2.4732 0.02757 3.1%]
+      S0 regime 3: var_i=0.02345 var_s=12.5861 cov=0.18023 n=78 (2.1%)  [paper 0.02326 4.5422 0.03907 2.6%]
+      S0 regime 4: var_i=0.00999 var_s=0.8717 cov=-0.01501 n=158 (4.3%)  [paper 0.01059 0.4659 -0.02462 4.1%]
+      S1 regime 1: var_i=0.00225 var_s=0.7340 cov=-0.00331 n=3387 (92.0%)  [paper 0.00226 0.5238 -0.00262 90.2%]
+      S1 regime 2: var_i=0.00476 var_s=3.8571 cov=0.04990 n=61 (1.7%)  [paper 0.00374 2.4732 0.02757 3.1%]
+      S1 regime 3: var_i=0.02307 var_s=12.4100 cov=0.18276 n=79 (2.1%)  [paper 0.02326 4.5422 0.03907 2.6%]
+      S1 regime 4: var_i=0.00981 var_s=0.8871 cov=-0.01401 n=154 (4.2%)  [paper 0.01059 0.4659 -0.02462 4.1%]
+[s05] Point estimates of beta ...
+      S0 {1,2,3}: beta=0.01786 theta=-1.5468 other root=-0.64651 (=1/theta -0.64651) complex=0
+      S0 {1,2,4}: beta=0.01795 theta=-1.7362 other root=-0.57597 (=1/theta -0.57597) complex=0
+      S0 {1,3,4}: beta=0.01814 theta=-1.7389 other root=-0.57507 (=1/theta -0.57507) complex=0
+      S0 {2,3,4}: beta=0.01808 theta=-1.6710 other root=-0.59843 (=1/theta -0.59843) complex=0
+      S0 All (GMM, regimes 1,2,3,4): beta=0.01809 theta=-1.7130 objective=2.96e-07 exitflag=1
+      S1 {1,2,3}: beta=0.01759 theta=-1.1027 other root=-0.90690 (=1/theta -0.90690) complex=0
+      S1 {1,2,4}: beta=0.01790 theta=-1.7336 other root=-0.57684 (=1/theta -0.57684) complex=0
+      S1 {1,3,4}: beta=0.01853 theta=-1.7445 other root=-0.57323 (=1/theta -0.57323) complex=0
+      S1 {2,3,4}: beta=0.01835 theta=-1.5144 other root=-0.66033 (=1/theta -0.66033) complex=0
+      S1 All (GMM, regimes 1,2,3,4): beta=0.01837 theta=-1.6555 objective=3.24e-06 exitflag=1
+      CHECK paper Table II -> eq. (7): beta123=0.0161 beta124=0.0167 beta134=0.0221 beta234=0.0199 GMM=0.0189
+      (paper reports 0.0214, 0.0211, 0.0273, 0.1402, 0.0210 as bootstrap means)
+[s06] Bootstrap (1000 draws) ...
+      S0 1,2,3  point=0.0179 mean=0.0163 sd=0.0114 median=0.0174 mass<0=  6.0% complex=0
+      S0 1,2,4  point=0.0179 mean=0.0183 sd=0.0055 median=0.0180 mass<0=  0.0% complex=0
+      S0 1,3,4  point=0.0181 mean=0.0181 sd=0.0054 median=0.0180 mass<0=  0.2% complex=0
+      S0 2,3,4  point=0.0181 mean=0.0181 sd=0.0043 median=0.0179 mass<0=  0.0% complex=0
+      S0 All    point=0.0181 mean=0.0179 sd=0.0043 median=0.0178 mass<0=  0.1% complex=0
+      S0 Figure V: share(beta123 - beta124 < 0) = 53.3% (paper 61.8%); GMM draws on inverted branch: 0
+      S0: 5% S&P rise -> 8.93 bp T-bill -> 11.90 bp fed funds -> 47.6% probability of 25 bp
+      S1 1,2,3  point=0.0176 mean=0.0159 sd=0.0117 median=0.0174 mass<0=  6.4% complex=0
+      S1 1,2,4  point=0.0179 mean=0.0183 sd=0.0056 median=0.0183 mass<0=  0.2% complex=0
+      S1 1,3,4  point=0.0185 mean=0.0184 sd=0.0054 median=0.0187 mass<0=  0.0% complex=0
+      S1 2,3,4  point=0.0183 mean=0.0184 sd=0.0043 median=0.0184 mass<0=  0.0% complex=0
+      S1 All    point=0.0184 mean=0.0181 sd=0.0043 median=0.0182 mass<0=  0.0% complex=0
+      S1 Figure V: share(beta123 - beta124 < 0) = 54.0% (paper 61.8%); GMM draws on inverted branch: 0
+      S1: 5% S&P rise -> 8.80 bp T-bill -> 11.73 bp fed funds -> 46.9% probability of 25 bp
+[s07] Robustness ...
+      S0 levels: Table I R2=0.9985, SD(dep)=1.474 (paper 0.99, 1.43); beta_all=0.0180
+      S0 excl. crash: Table I S&P coef=-0.00185 t=-1.93 (paper t=-1.90); beta_all=0.0170
+      S1 levels: Table I R2=0.9986, SD(dep)=1.474 (paper 0.99, 1.43); beta_all=0.0183
+      S1 excl. crash: Table I S&P coef=-0.00136 t=-1.42 (paper t=-1.90); beta_all=0.0186
+      main (1 SD, trailing 30-day)         S0: beta_all= 0.0181  boot mean= 0.0179 sd=0.0043 mass<0=  0.1%  
+      threshold 0.5 SD                     S0: beta_all= 0.0161  boot mean= 0.0161 sd=0.0035 mass<0=  0.0%  
+      threshold 2 SD                       S0: beta_all= 0.0229  boot mean= 0.0178 sd=0.0196 mass<0=  7.3%  regime 2 has 8 obs; regime 3 has 35 obs
+      centred 30-day window                S0: beta_all= 0.0159  boot mean= 0.0158 sd=0.0039 mass<0=  0.1%  
+      3-month blocks, each a regime        S0: beta_all= 0.0164  boot mean= 0.0160 sd=0.0047 mass<0=  0.1%  60 blocks; n1 = number of blocks, n2/n3 = min/max obs per block
+      3-month blocks, random 4 regimes     S0: beta_all= 0.0231  boot mean= 0.0118 sd=0.0255 mass<0= 16.6%  first block assignments: 4 2 1 1 3
+      6-month blocks, each a regime        S0: beta_all= 0.0159  boot mean= 0.0157 sd=0.0036 mass<0=  0.0%  30 blocks; n1 = number of blocks, n2/n3 = min/max obs per block
+      6-month blocks, random 4 regimes     S0: beta_all= 0.0095  boot mean= 0.0071 sd=0.0201 mass<0= 31.7%  first block assignments: 4 2 1 1 3
+      weekly 1 SD (6-week window)          S0: beta_all=-0.0071  boot mean=-0.0073 sd=0.0121 mass<0= 76.5%  regime 3 has 9 obs; regime 4 has 12 obs
+      weekly 0.5 SD (6-week window)        S0: beta_all=-0.0019  boot mean= 0.0015 sd=0.0196 mass<0= 55.9%  regime 3 has 19 obs; regime 4 has 26 obs
+      weekly 1 SD (30-week window)         S0: beta_all=-0.0087  boot mean=-0.0085 sd=0.0105 mass<0= 81.6%  regime 3 has 30 obs; regime 4 has 0 obs; GMM uses regimes 1,2,3
+      weekly 0.5 SD (30-week window)       S0: beta_all=-0.0141  boot mean=-0.0116 sd=0.0230 mass<0= 75.5%  regime 4 has 30 obs
+      EXTRA: T-bill in levels              S0: beta_all= 0.0180  boot mean= 0.0178 sd=0.0042 mass<0=  0.0%  
+      EXTRA: excl. 19-20 Oct 1987          S0: beta_all= 0.0170  boot mean= 0.0168 sd=0.0040 mass<0=  0.0%  
+      EXTRA: start Jan-1988                S0: beta_all= 0.0098  boot mean= 0.0099 sd=0.0028 mass<0=  0.0%  sample 1988-01-01 to 1999-12-31
+      EXTRA: start Feb-1989                S0: beta_all= 0.0083  boot mean= 0.0083 sd=0.0031 mass<0=  0.0%  sample 1989-02-01 to 1999-12-31
+      main (1 SD, trailing 30-day)         S1: beta_all= 0.0184  boot mean= 0.0181 sd=0.0043 mass<0=  0.0%  
+      threshold 0.5 SD                     S1: beta_all= 0.0161  boot mean= 0.0161 sd=0.0038 mass<0=  0.0%  
+      threshold 2 SD                       S1: beta_all= 0.0223  boot mean= 0.0173 sd=0.0201 mass<0=  7.6%  regime 2 has 8 obs; regime 3 has 35 obs
+      centred 30-day window                S1: beta_all= 0.0156  boot mean= 0.0155 sd=0.0039 mass<0=  0.0%  
+      3-month blocks, each a regime        S1: beta_all= 0.0166  boot mean= 0.0162 sd=0.0047 mass<0=  0.1%  60 blocks; n1 = number of blocks, n2/n3 = min/max obs per block
+      3-month blocks, random 4 regimes     S1: beta_all= 0.0222  boot mean= 0.0139 sd=0.0216 mass<0= 12.7%  first block assignments: 4 2 1 1 3
+      6-month blocks, each a regime        S1: beta_all= 0.0163  boot mean= 0.0161 sd=0.0036 mass<0=  0.0%  30 blocks; n1 = number of blocks, n2/n3 = min/max obs per block
+      6-month blocks, random 4 regimes     S1: beta_all= 0.0090  boot mean= 0.0068 sd=0.0205 mass<0= 32.4%  first block assignments: 4 2 1 1 3
+      weekly 1 SD (6-week window)          S1: beta_all=-0.0058  boot mean=-0.0060 sd=0.0120 mass<0= 74.5%  regime 3 has 9 obs; regime 4 has 13 obs
+      weekly 0.5 SD (6-week window)        S1: beta_all=-0.0050  boot mean=-0.0033 sd=0.0156 mass<0= 70.7%  regime 3 has 19 obs; regime 4 has 27 obs
+      weekly 1 SD (30-week window)         S1: beta_all=-0.0128  boot mean=-0.0127 sd=0.0138 mass<0= 84.8%  regime 3 has 30 obs; regime 4 has 0 obs; GMM uses regimes 1,2,3
+      weekly 0.5 SD (30-week window)       S1: beta_all=-0.0171  boot mean=-0.0111 sd=0.0312 mass<0= 69.0%  regime 4 has 31 obs
+      EXTRA: T-bill in levels              S1: beta_all= 0.0183  boot mean= 0.0179 sd=0.0043 mass<0=  0.0%  
+      EXTRA: excl. 19-20 Oct 1987          S1: beta_all= 0.0186  boot mean= 0.0186 sd=0.0040 mass<0=  0.0%  
+      EXTRA: start Jan-1988                S1: beta_all= 0.0105  boot mean= 0.0105 sd=0.0029 mass<0=  0.0%  sample 1988-01-01 to 1999-12-31
+      EXTRA: start Feb-1989                S1: beta_all= 0.0100  boot mean= 0.0100 sd=0.0031 mass<0=  0.0%  sample 1989-02-01 to 1999-12-31
+      no common shock S0 {1,2}: beta=0.0206 alpha=-7.97 [alpha<0]; boot mean=0.0211 sd=0.0065
+      no common shock S0 {1,3}: beta=0.0296 alpha=-10.62 [alpha<0]; boot mean=0.0372 sd=0.2295
+      no common shock S0 {1,4}: beta=-0.0004 alpha=-1.47 [smaller|root| (fallback)]; boot mean=3.1899 sd=64.4883
+      no common shock S0: overid {1,2} vs {1,3}: share<0 = 80.2% (two-sided p = 0.396)
+      no common shock S1 {1,2}: beta=0.0206 alpha=-7.97 [alpha<0]; boot mean=0.0211 sd=0.0067
+      no common shock S1 {1,3}: beta=0.0300 alpha=-10.80 [alpha<0]; boot mean=0.0305 sd=0.0112
+      no common shock S1 {1,4}: beta=-0.0002 alpha=-1.41 [smaller|root| (fallback)]; boot mean=0.7985 sd=6.2768
+      no common shock S1: overid {1,2} vs {1,3}: share<0 = 80.6% (two-sided p = 0.388)
+[s08] Extension to 2026 ...
+      Full 1985-2026  DTB3 S0: N=10425 n=9523/343/114/416 ZLB= 21.7% beta_all= 0.0062 [ 0.0013,  0.0109] 
+      Full 1985-2026  DTB3 S1: N=10425 n=9533/334/114/415 ZLB= 21.7% beta_all= 0.0062 [ 0.0012,  0.0109] 
+      1985-1999       DTB3 S0: N= 3710 n=3382/63/78/158 ZLB=  0.0% beta_all= 0.0181 [ 0.0108,  0.0251] 
+      1985-1999       DTB3 S1: N= 3710 n=3387/61/79/154 ZLB=  0.0% beta_all= 0.0184 [ 0.0112,  0.0251] 
+      2000-2008       DTB3 S0: N= 2247 n=1941/73/42/162 ZLB=  1.1% beta_all= 0.0040 [-0.0030,  0.0107] 
+      2000-2008       DTB3 S1: N= 2247 n=1938/74/42/164 ZLB=  1.1% beta_all= 0.0038 [-0.0030,  0.0104] 
+      2009-2015       DTB3 S0: N= 1748 n=1346/103/116/154 ZLB= 99.5% beta_all=-0.0002 [-0.0013,  0.0009] 
+      2009-2015       DTB3 S1: N= 1748 n=1346/104/115/154 ZLB= 99.5% beta_all=-0.0002 [-0.0014,  0.0009] 
+      2016-2026       DTB3 S0: N= 2720 n=2435/61/56/139 ZLB= 18.5% beta_all= 0.0028 [-0.0026,  0.0079] 
+      2016-2026       DTB3 S1: N= 2720 n=2440/57/54/140 ZLB= 18.5% beta_all= 0.0034 [-0.0015,  0.0089] 
+      Full 1985-2026  DGS2 S0: N=10425 n=9122/336/117/821 ZLB= 21.7% beta_all= 0.0107 [ 0.0071,  0.0143] 
+      Full 1985-2026  DGS2 S1: N=10425 n=9178/327/117/774 ZLB= 21.7% beta_all= 0.0108 [ 0.0076,  0.0140] 
+      1985-1999       DGS2 S0: N= 3710 n=3162/106/35/378 ZLB=  0.0% beta_all= 0.0087 [ 0.0013,  0.0169] regime 3 has 35 obs
+      1985-1999       DGS2 S1: N= 3710 n=3196/99/41/345 ZLB=  0.0% beta_all= 0.0084 [ 0.0008,  0.0165] 
+      2000-2008       DGS2 S0: N= 2247 n=1921/58/55/184 ZLB=  1.1% beta_all= 0.0125 [ 0.0072,  0.0174] 
+      2000-2008       DGS2 S1: N= 2247 n=1923/59/55/181 ZLB=  1.1% beta_all= 0.0124 [ 0.0073,  0.0172] 
+      2009-2015       DGS2 S0: N= 1748 n=1401/146/68/104 ZLB= 99.5% beta_all= 0.0054 [ 0.0011,  0.0095] 
+      2009-2015       DGS2 S1: N= 1748 n=1374/134/81/130 ZLB= 99.5% beta_all= 0.0033 [ 0.0003,  0.0062] 
+      2016-2026       DGS2 S0: N= 2720 n=2394/87/17/193 ZLB= 18.5% beta_all= 0.0063 [ 0.0013,  0.0104] regime 3 has 17 obs
+      2016-2026       DGS2 S1: N= 2720 n=2423/78/21/169 ZLB= 18.5% beta_all= 0.0056 [ 0.0012,  0.0095] regime 3 has 21 obs
+      [policy split] Pre-ZLB 2000-Nov 2008              DTB3 S0: N= 2225 n=1928/64/46/158 ZLB=  0.2% beta_all= 0.0042 [-0.0034,  0.0113] 
+      [policy split] Pre-ZLB 2000-Nov 2008              DTB3 S1: N= 2225 n=1929/62/46/159 ZLB=  0.2% beta_all= 0.0040 [-0.0034,  0.0112] 
+      [policy split] ZLB days (Dec 2008-2015, 2020-22)  DTB3 S0: N= 2261 n=1950/136/95/51 ZLB=100.0% beta_all= 0.0012 [-0.0011,  0.0035] 
+      [policy split] ZLB days (Dec 2008-2015, 2020-22)  DTB3 S1: N= 2261 n=1951/136/95/50 ZLB=100.0% beta_all= 0.0012 [-0.0009,  0.0033] 
+      [policy split] Post-ZLB 2016-2026 excl. ZLB days  DTB3 S0: N= 2217 n=1921/83/96/88 ZLB=  0.0% beta_all= 0.0034 [-0.0010,  0.0073] 
+      [policy split] Post-ZLB 2016-2026 excl. ZLB days  DTB3 S1: N= 2217 n=1926/79/94/89 ZLB=  0.0% beta_all= 0.0047 [ 0.0005,  0.0087] 
+      [policy split] Pre-ZLB 2000-Nov 2008              DGS2 S0: N= 2225 n=1911/47/59/179 ZLB=  0.2% beta_all= 0.0138 [ 0.0086,  0.0189] 
+      [policy split] Pre-ZLB 2000-Nov 2008              DGS2 S1: N= 2225 n=1914/46/59/177 ZLB=  0.2% beta_all= 0.0135 [ 0.0087,  0.0183] 
+      [policy split] ZLB days (Dec 2008-2015, 2020-22)  DGS2 S0: N= 2261 n=1860/124/107/141 ZLB=100.0% beta_all= 0.0053 [ 0.0025,  0.0079] 
+      [policy split] ZLB days (Dec 2008-2015, 2020-22)  DGS2 S1: N= 2261 n=1862/122/107/141 ZLB=100.0% beta_all= 0.0054 [ 0.0028,  0.0079] 
+      [policy split] Post-ZLB 2016-2026 excl. ZLB days  DGS2 S0: N= 2217 n=1921/114/54/99 ZLB=  0.0% beta_all= 0.0063 [-0.0005,  0.0121] 
+      [policy split] Post-ZLB 2016-2026 excl. ZLB days  DGS2 S1: N= 2217 n=1948/114/44/82 ZLB=  0.0% beta_all= 0.0040 [-0.0012,  0.0094] 
+      rolling: 70 windows of 7 years, every 6 months, 1000 draws each
+      rolling DTB3 S0 done (122 s)
+      rolling DTB3 S1 done (137 s)
+      rolling DGS2 S0 done (145 s)
+      rolling DGS2 S1 done (135 s)
+[s09] Tables, figures and logs ...
+
+Done in 11.4 minutes. Outputs in C:\Users\uSR\OneDrive\Documenti\AFE MATLAB\RS2003_Replication_code\output

@@ -1,0 +1,132 @@
+CHOICES LOG - replication of Rigobon & Sack (2003, QJE)
+Generated 28-Nov-2026 20:19:30 by run_all.m. Every choice where the paper or the specification is
+ambiguous, or where the data forced a decision. Numbers refer to this run.
+
+A. DATA AND SAMPLE
+A1. Common days = days with both the rate (DTB3 or DGS2) and the S&P 500 close; i_t and s_t
+    are changes between consecutive COMMON days (spec 4.1). DTB3: 10464 common days.
+A2. Replication sample = common days from 1-Mar-1985 to 31-Dec-1999: N = 3710 (paper Table I
+    reports N = 2733, which we cannot reproduce with any start date in 1985; see D3).
+A3. The 5 lags use observations before the sample start as initial conditions, so the sample
+    starts on the first trading day of March 1985 (paper: "sample runs from March 1985").
+A4. S&P 500 = price index close (SP500_Close), as the paper uses the daily return on the index.
+A5. DFF is used only to flag zero-lower-bound days (DFF <= 0.25%) and in fig_rates_zlb.
+A6. Units: i in percentage points, s in percent, so beta is pp per 1% S&P move (paper Table II).
+A7. The optional macro_free files (CPILFESL, WPSFD4131, RETAIL, RSAFS, GACDFSA066MSFRBPHI, GDPC1)
+    are current-vintage data without release dates and are not used (spec 4.2).
+
+B. MACRO SURPRISES (S1)
+B1. Bloomberg surprise = Eff - Sond(Mdn), divided by its full-sample SD per indicator (all valid
+    releases in the file). sd_excl_covid = 1. With the literal rule the payroll SD is 104255;
+    excluding Mar-Dec 2020 it would be 104255. Because S1 splices statistical (pre-1997) and
+    Bloomberg payroll surprises into ONE regressor, the literal rule shrinks 1997-99 surprises
+    relative to 1985-96 ones; set cfg.sd_excl_covid = true to change it.
+B2. PPI (PXFECHNG until Jan-2014, FDIDSGMO after) and retail sales (RTSDCHNG until May-2001,
+    RSTAMOM after) are spliced; one SD per indicator over the spliced series.
+B3. GDP = advance estimate only (Periodo ending in "A"; the single 1996 row is labelled "P" and has
+    no survey, so it is zero).
+B4. Data issues (output/data_issues.csv): duplicate rows dropped; a monthly release whose
+    reference month equals its release month is treated as mis-dated and dropped; missing
+    survey or actual -> 0. Two releases of the same indicator on one day are summed. List:
+      NAPM | NAPMPMI Index | 1999-08-31 | mis-dated: reference month Aug released in the same month; dropped
+      NAPM | NAPMPMI Index | 1997-01-02 | survey or actual missing: surprise set to 0
+      NFPAY | NFP TCH Index | 1997-09-05 | survey or actual missing: surprise set to 0
+      NFPAY | NFP TCH Index | 1997-12-05 | survey or actual missing: surprise set to 0
+      CPI | CPUPXCHG Index | 1997-11-18 | duplicate row dropped (reference period Oct)
+      CPI | CPUPXCHG Index | 2005-01-19 | survey or actual missing: surprise set to 0
+      PPI | PXFECHNG Index | 1998-10-15 | survey or actual missing: surprise set to 0
+      RETL | RTSDCHNG Index | 1997-01-14 | mis-dated: reference month Jan released in the same month; dropped
+      GDP | GDP CQOQ Index | 1996-11-27 | survey or actual missing: surprise set to 0
+B5. Timing: all six releases are at 08:30 or 10:00 ET, before the close -> same trading day; a
+    release on a non-common day moves to the next common day (rule for releases after 16:00:
+    next day; never triggered).
+B6. Bloomberg payrolls and core CPI start in Jan-1997, not Nov-1996: the statistical payroll
+    surprise is used for every payroll release before 10-Jan-1997; core CPI Nov/Dec-1996 are zero.
+B7. Statistical payroll surprise: first-release change from ALFRED minus an AR(3) forecast
+    (constant + 3 lags) estimated by OLS on the last 120 first-release changes released strictly
+    before the current release (at least 24). ALFRED starts in 1980 and its vintages are sparse
+    before Dec-1983 (the earliest vintage stands in for the first release), so the window
+    expands from 49 months (Mar-1985) to 120 (from Feb-1991). The forecast uses first-release
+    values of the lags. Standardised by its SD over the releases where it is used (142.4 thousand).
+    Validation 1997-2026: first-release change = Bloomberg actual in 357 of 358 releases;
+    corr(statistical, Bloomberg surprise) = 0.878 (0.487 excluding Mar-Dec 2020).
+B8. Before Nov-1996 the other five releases are zero (no reliable release dates; spec 4.2).
+B9. Table I "impact of a 1-SD change" = 100 x coefficient x in-sample SD of the regressor
+    (release days with a valid surprise), so it does not depend on the scaling in B1.
+B10. In S1 an indicator with no release in a sample (all zeros) is dropped from that sample.
+
+C. ESTIMATION
+C1. Reduced form and Table I by OLS (backslash). Table I t-stats: OLS as in the paper; White
+    (HC0) t-stats also reported because the errors are heteroskedastic by construction.
+C2. Rolling variance: 30 observations, TRAILING window (main; uses past data only), sample
+    variance with divisor n-1. Centred window (t-15..t+14) as robustness. The first 29 days of a
+    sample have no full window and are not classified.
+C3. High variance = rolling variance > mean + 1 SD of the rolling variance, both computed over
+    the classified days of the estimation sample (re-computed in every sample and window).
+C4. Regime covariance = sample covariance (demeaned, divisor n-1) of the residuals.
+C5. Quadratic (7): both roots reported; beta = root with the SMALLER absolute value, the other
+    root is 1/theta (Appendix 1, footnote 23). theta from eq. (9). If a = 0 the equation is
+    linear. Complex roots: flagged, beta = NaN, excluded from the bootstrap statistics (the
+    number of such draws is reported in Table III).
+C6. "All" regimes: GMM with identity weight, moments g_j = dOm12 - b*dOm22 - t*(dOm11 - b*dOm12)
+    for j = 2,3,4 relative to regime 1, minimised by fminsearch (TolX 1e-10, TolFun 1e-15) from
+    the {1,2,3} estimate (if complex: first subset with real roots). A regime with fewer than
+    3 observations (or a non-positive-definite covariance) cannot be used; the GMM then uses
+    the remaining regimes if at least three, including regime 1, are left (flagged).
+C7. Bootstrap (paper p. 654): for each regime, n_j draws from N(0, Omega_hat_j) via randn*chol,
+    sample covariance, re-estimation; 1000 draws; the SAME draws feed every subset and the GMM.
+    rng(12345,'twister') is reset at the start of every bootstrap, so each bootstrap is
+    reproducible on its own and S0/S1 share the same random numbers. GMM start in each draw =
+    that draw's {1,2,3} estimate.
+C8. Overidentification test: share of draws with beta(1,2,3) - beta(1,2,4) < 0 (paper Fig. V);
+    two-sided p = 2 x min(share, 1 - share). All 10 pairs in overid_tests_*.csv.
+C9. Interpretation (paper p. 656): 5 x beta x 100 bp on the bill, x 4/3 for the expected fed funds
+    rate, / 25 for the probability of a 25 bp move; computed for the T-bill only.
+
+D. ROBUSTNESS AND DISCREPANCIES WITH THE PAPER
+D1. No common shock: with z = 0 the structural shocks are uncorrelated in every regime; for
+    regimes 1 and j this gives a quadratic with roots beta and 1/alpha (exactly identified with
+    two regimes, Rigobon 2003). Root = the one implying alpha < 0 (stocks fall when rates rise);
+    if both or neither do, the smaller |root| (flagged). The smaller-|root| rule is not used
+    here because 1/alpha is itself small (alpha is about -5 to -20): with the paper's Table II
+    it would select 1/alpha for regimes {1,3}. Also reported: dCov/dVar(s), the estimator that
+    additionally imposes homoskedastic policy shocks.
+D2. Random 3-/6-month regimes (Table IV) are ambiguous in the paper; reported two ways:
+    A. each block is a regime (GMM on all blocks, moments relative to the cross-block mean);
+    B. blocks assigned at random to four regimes with rng(12345,'twister') and rand.
+D3. Weekly data: weeks Saturday-Friday, last common day of the week, surprises summed within the
+    week; rolling window 6 weeks (same calendar span as 30 trading days; main) and 30 weeks.
+D4. EXTRA (not in the spec): T-bill in levels, as implied by the paper's Table I (R2 = 0.99);
+    our levels version gives R2 = 0.9985 and SD(dep. var) = 1.474 (paper 0.99, 1.43), beta_all 0.0180.
+D5. EXTRA: excluding 19-20 Oct 1987 flips the Table I S&P coefficient to -0.00185 (t = -1.93;
+    paper t = -1.90) and brings the regime frequencies to 89.2/3.0/2.7/5.2% (paper 90.2/3.1/2.6/4.1).
+D6. The paper's own Table II plugged into eq. (7) gives beta = 0.0161 (1,2,3), 0.0167 (1,2,4),
+    0.0221 (1,3,4), 0.0199 (2,3,4), 0.0189 (GMM), versus reported bootstrap means 0.0214, 0.0211,
+    0.0273, 0.1402, 0.0210: the published Table II is not exactly the input of Table III, so
+    third-decimal agreement is not attainable even in principle.
+
+E. EXTENSION
+E1. Samples: full 1985:3 to the last common day (24-Nov-2026) and the five subsamples of the spec;
+    each with DTB3 and DGS2, S0 and S1; reduced form, regimes and bootstrap re-done in-sample.
+E2. Rolling windows: 7 years, start moved every 6 months from Mar-1985; only complete windows
+    (end <= last data day); 1000 draws per window; plotted at the window midpoint with the 5th and
+    95th percentiles of the bootstrap distribution of the GMM beta.
+E3. A warning is printed and stored whenever a regime has fewer than 40 observations.
+E4. v2: the post-2015 period is ONE subsample (2016-2026). The earlier split 2016-2019 /
+    2020-2026 left too few high-variance days (T-bill regime 3: 10 obs in 2016-19; DGS2 regime 3:
+    0 obs in 2020-26). Robustness (extension_policy_split.csv): subsamples by monetary-policy
+    regime, ZLB day = DFF <= 0.25%: pre-ZLB 2000-Nov 2008; all ZLB days Dec 2008-2022; non-ZLB days
+    2016-2026. Pieces are non-contiguous: lags are previous common days and the 30-day rolling
+    windows run across the few junctions (negligible).
+E5. v2: standardisation of the Bloomberg surprises with the SD excluding Mar-Dec 2020
+    (cfg.sd_excl_covid = 1), so that the COVID payroll outliers do not shrink all other surprises.
+E6. v2 robustness (robustness_summary.csv, "EXTRA: start ..."): replication sample started in
+    Jan-1988 and Feb-1989 (~2,731 days, close to the paper's N = 2,733) to show the weight of the
+    October 1987 crash period in beta.
+
+F. SOFTWARE
+F1. Base MATLAB only: backslash (OLS), randn + chol (draws), fminsearch (GMM), own percentile
+    function (rs_prctile, same definition as prctile), readcell/textscan for input.
+F2. python_check/rs_replication_check.py repeats every step (same algorithms, a line-by-line port
+    of fminsearch); deterministic results agree to rounding, bootstrap results up to Monte Carlo
+    noise (different random-number streams).

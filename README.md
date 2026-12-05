@@ -1,11 +1,18 @@
 # Edoardo Amadio — Economics Portfolio
 
-Projects in applied economics and public policy, written in Python. I study at LUISS Guido Carli in Rome.
+Projects in applied economics and public policy, written in Python and Matlab. I study at LUISS Guido Carli in Rome.
 
 Each project has its own folder and its own README with the data, the method, how to run the code and the main
 results.
 
 ## Projects
+
+### [Fed Reaction to Stock Markets: a Replication of Rigobon & Sack (2003)](rigobon_sack_replication/)
+Replication in Matlab of how the Federal Reserve reacts to stock market movements, identified through
+heteroskedasticity (changes in the covariance of rate and stock-return residuals across volatility regimes),
+extended from 1999 to 2026 with 3-month and 2-year rates and a split by monetary-policy regime. An independent
+Python implementation checks the Matlab results. MSc Advanced Financial Economics, LUISS.
+*Tools: Matlab (base, no toolboxes), Python (pandas).*
 
 ### [Moving the Cliff: Raising Italy's Flat-Tax Threshold](flat_tax_threshold/)
 Policy evaluation of raising the revenue limit of Italy's flat-tax regime for the self-employed from
