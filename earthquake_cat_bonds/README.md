@@ -53,6 +53,7 @@ If `Dati_grezzi.csv` is missing, the script downloads the catalogue from the USG
 
 ## Files
 
+- `Group15_report.pdf`: the written report (16 pages) with the derivations, figures and tables
 - `Group15.R`: the complete analysis
 - `Dati_grezzi.csv`: raw USGS catalogue (one row per earthquake, M ≥ 7, 1900–2025)
 
